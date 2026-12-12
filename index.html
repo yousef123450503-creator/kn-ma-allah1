@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>كن مع الله | رفيقك اليومي للقرآن والأذكار والصلاة</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1B2A4A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --navy-light: #263B66;
+      --beige: #F7F3EB;
+      --beige-card: #FFFFFF;
+      --gold: #D4A843;
+      --gold-soft: rgba(212, 168, 67, 0.15);
+      --text-main: #1B2A4A;
+      --text-muted: #5F6C84;
+      --border: #E5DEC9;
+      --shadow: 0 8px 24px rgba(27, 42, 74, 0.07);
+      --sidebar-width: 260px;
+    }
+    body.dark {
+      --beige: #0F172A;
+      --beige-card: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--beige);
+      color: var(--text-main);
+      padding-bottom: 85px;
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar Navigation (Hidden on Mobile) */
+    aside.desktop-sidebar {
+      display: none;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 18px 20px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(27, 42, 74, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(212, 168, 67, 0.2); border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 21px; color: var(--gold);
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .brand span { font-size: 0.78rem; color: #CBD5E1; display: block; margin-top: -4px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.12); border: none; color: #fff;
+      width: 40px; height: 40px; border-radius: 11px; cursor: pointer; font-size: 1.15rem;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* Prayer Banner */
+    .prayer-banner {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(212, 168, 67, 0.35);
+      border-radius: 16px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .next-prayer-info small { color: var(--gold); font-weight: 700; font-size: 0.8rem; }
+    .next-prayer-info h2 { font-size: 1.28rem; font-weight: 800; margin: 2px 0; }
+    .countdown-box {
+      background: var(--gold); color: var(--navy); padding: 7px 14px;
+      border-radius: 12px; font-weight: 800; font-size: 1.1rem; direction: ltr;
+    }
+
+    /* Container & Views */
+    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Home Responsive Layout */
+    .home-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--beige-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .section-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .badge { background: var(--gold-soft); color: var(--gold); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+
+    .prayer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .prayer-item {
+      background: var(--beige); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; transition: transform 0.2s;
+    }
+    .prayer-item.active-prayer { border: 2px solid var(--gold); background: var(--gold-soft); }
+    .prayer-item span { display: block; font-size: 0.82rem; color: var(--text-muted); font-weight: 700; }
+    .prayer-item strong { font-size: 1rem; font-weight: 800; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .quick-card {
+      background: var(--beige-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 10px; text-align: center; cursor: pointer; box-shadow: var(--shadow);
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .quick-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .quick-card:active { transform: scale(0.96); }
+    .quick-card .q-icon { font-size: 1.75rem; margin-bottom: 6px; display: block; }
+    .quick-card span { font-size: 0.85rem; font-weight: 700; display: block; }
+
+    /* Quran Reader */
+    .quran-controls { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    select, input[type="text"], input[type="number"] {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--beige-card); color: var(--text-main); font-size: 0.95rem; font-weight: 600;
+    }
+    .mushaf-box {
+      background: #FFFDF7; color: #1A1A1A; border: 2px solid var(--gold);
+      border-radius: 18px; padding: 24px 20px; line-height: 2.45; text-align: justify;
+      font-family: 'Amiri Quran', serif; font-size: 1.6rem;
+    }
+    body.dark .mushaf-box { background: #162033; color: #F1F5F9; }
+    .bismillah { text-align: center; font-family: 'Amiri Quran', serif; font-size: 1.75rem; color: var(--gold); margin-bottom: 14px; }
+    .ayah-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--gold);
+      border: 1px solid var(--gold); border-radius: 50%; width: 27px; height: 27px; margin: 0 5px;
+    }
+    .audio-bar {
+      display: flex; align-items: center; gap: 10px; background: var(--navy); color: #fff;
+      padding: 12px 16px; border-radius: 14px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .audio-bar button {
+      background: var(--gold); color: var(--navy); border: none; border-radius: 10px;
+      padding: 7px 16px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Azkar & Tasbih */
+    .tabs-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-pill {
+      padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--beige-card); color: var(--text-main); font-weight: 700; font-size: 0.88rem;
+      white-space: nowrap; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-pill:hover { border-color: var(--gold); }
+    .tab-pill.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    
+    .azkar-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .zikr-card {
+      background: var(--beige-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; cursor: pointer; position: relative; transition: transform 0.15s;
+    }
+    .zikr-card:hover { border-color: var(--gold); }
+    .zikr-text { font-size: 1.08rem; line-height: 1.85; font-weight: 600; margin-bottom: 10px; }
+    .zikr-footer { display: flex; justify-content: space-between; align-items: center; }
+    .zikr-count {
+      background: var(--navy); color: #fff; padding: 4px 14px; border-radius: 12px; font-weight: 800;
+    }
+    .zikr-card.done { opacity: 0.55; border-color: #22C55E; }
+    .zikr-card.done .zikr-count { background: #16A34A; }
+
+    /* Tasbih Circle */
+    .tasbih-wrapper { text-align: center; padding: 24px 14px; max-width: 520px; margin: 0 auto; }
+    .tasbih-btn {
+      width: 185px; height: 185px; border-radius: 50%; margin: 20px auto;
+      background: radial-gradient(circle, var(--navy-light), var(--navy));
+      border: 6px solid var(--gold); color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 12px 30px rgba(27, 42, 74, 0.3); user-select: none; transition: transform 0.1s;
+    }
+    .tasbih-btn:active { transform: scale(0.95); }
+    .tasbih-btn strong { font-size: 2.8rem; color: var(--gold); line-height: 1.1; }
+
+    /* Names of Allah Grid */
+    .names-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .name-box {
+      background: var(--beige-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 8px; text-align: center; transition: border-color 0.2s;
+    }
+    .name-box:hover { border-color: var(--gold); }
+    .name-box strong { display: block; font-size: 1.15rem; color: var(--gold); font-weight: 800; }
+    .name-box small { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Qibla */
+    .compass-circle {
+      width: 220px; height: 220px; border-radius: 50%; border: 5px solid var(--gold);
+      margin: 18px auto; position: relative; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, var(--beige-card), var(--beige));
+    }
+    .compass-needle {
+      width: 6px; height: 155px; background: linear-gradient(to top, #94A3B8 50%, #DC2626 50%);
+      border-radius: 4px; transition: transform 0.2s ease-out; position: relative;
+    }
+    .kaaba-marker { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 1.35rem; }
+
+    /* Bottom Navigation (Mobile & Tablet) */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--beige-card);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 4px 10px; z-index: 100; box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 0.78rem; font-weight: 700; cursor: pointer; flex: 1;
+    }
+    .nav-item.active { color: var(--gold); }
+    .nav-item span.nav-icon { font-size: 1.35rem; }
+
+    .btn-primary {
+      background: var(--navy); color: var(--gold); border: none; padding: 12px 20px;
+      border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; font-size: 0.98rem;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS (Tablet & Desktop / Laptop)
+       ========================================================= */
+    @media (min-width: 640px) {
+      .prayer-grid { grid-template-columns: repeat(6, 1fr); }
+      .quick-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .names-grid { grid-template-columns: repeat(5, 1fr); }
+      .azkar-grid { grid-template-columns: repeat(2, 1fr); }
+      .mushaf-box { font-size: 1.8rem; padding: 30px; }
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-right: var(--sidebar-width);
+        padding-bottom: 30px;
+      }
+      nav.bottom-nav {
+        display: none;
+      }
+      aside.desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        background: var(--navy);
+        color: #fff;
+        padding: 24px 16px;
+        z-index: 120;
+        border-left: 1px solid rgba(212, 168, 67, 0.25);
+        box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+      }
+      .sidebar-brand {
+        display: flex; align-items: center; gap: 12px;
+        padding-bottom: 20px; margin-bottom: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .sidebar-nav {
+        display: flex; flex-direction: column; gap: 8px; flex: 1;
+      }
+      .side-btn {
+        background: transparent; border: none; color: #CBD5E1;
+        padding: 12px 16px; border-radius: 12px; font-size: 0.98rem; font-weight: 700;
+        display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: right;
+        transition: all 0.2s;
+      }
+      .side-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+      .side-btn.active { background: var(--gold); color: var(--navy); font-weight: 800; }
+      
+      header {
+        border-radius: 0;
+        padding: 18px 28px;
+      }
+      header .brand { display: none; }
+      header .header-top { justify-content: flex-end; margin-bottom: 10px; }
+      
+      .container { padding: 24px 28px; }
+      .home-layout {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: start;
+      }
+      .names-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- القائمة الجانبية للحاسوب والتابلت الكبير -->
+<aside class="desktop-sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🕌</div>
+    <div>
+      <h1 style="font-size:1.25rem; font-weight:800; color:#fff;">كن مع الله</h1>
+      <span style="font-size:0.78rem; color:var(--gold);">رفيقك اليومي المتكامل</span>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <button class="side-btn active" data-view="home" onclick="switchView('home')">🏠 الرئيسية ومواقيت الصلاة</button>
+    <button class="side-btn" data-view="quran" onclick="switchView('quran')">📖 المصحف الشريف والتلاوة</button>
+    <button class="side-btn" data-view="azkar" onclick="switchView('azkar')">🤲 حصن المسلم والأذكار</button>
+    <button class="side-btn" data-view="tasbih" onclick="switchView('tasbih')">📿 المسبحة الإلكترونية</button>
+    <button class="side-btn" data-view="more" onclick="switchView('more')">✨ أسماء الله والخدمات</button>
+  </div>
+  <div style="padding-top:14px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.78rem; color:#94A3B8; text-align:center;">
+    تصميم متجاوب لجميع الشاشات
+  </div>
+</aside>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🕌</div>
+        <div>
+          <h1>كن مع الله</h1>
+          <span id="hijri-date">تقويم أم القرى • مكة وجدة</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span style="font-size:0.82rem; color:#CBD5E1; font-weight:600;">تبديل المظهر</span>
+        <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي">🌓</button>
+      </div>
+    </div>
+    <div class="prayer-banner">
+      <div class="next-prayer-info">
+        <small>الصلاة القادمة</small>
+        <h2 id="next-prayer-name">العصر</h2>
+        <span id="next-prayer-time" style="font-size:0.85rem; color:#CBD5E1;">03:38 م</span>
+      </div>
+      <div class="countdown-box" id="prayer-countdown">00:00:00</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. الرئيسية -->
+  <div id="view-home" class="view active">
+    <div class="home-layout">
+      <div>
+        <div class="card">
+          <div class="section-title">
+            <span>🕰️ مواقيت الصلاة اليوم</span>
+            <span class="badge" id="city-label">جدة / مكة المكرمة</span>
+          </div>
+          <div class="prayer-grid" id="prayer-grid"></div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, var(--navy), var(--navy-light)); color:#fff;">
+          <div>
+            <span style="color:var(--gold); font-size:0.82rem; font-weight:700;">✨ آية اليوم</span>
+            <p style="font-family:'Amiri Quran', serif; font-size:1.38rem; margin-top:6px; line-height:1.95;">
+              ﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><span>🧭 الوصول السريع للخدمات</span></div>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="switchView('quran')"><span class="q-icon">📖</span><span>المصحف الشريف</span></div>
+          <div class="quick-card" onclick="switchView('azkar')"><span class="q-icon">🤲</span><span>حصن المسلم</span></div>
+          <div class="quick-card" onclick="switchView('tasbih')"><span class="q-icon">📿</span><span>المسبحة</span></div>
+          <div class="quick-card" onclick="switchView('more'); openSubSection('names')"><span class="q-icon">✨</span><span>أسماء الله الحسنى</span></div>
+          <div class="quick-card" onclick="switchView('more'); openSubSection('nawawi')"><span class="q-icon">📜</span><span>الأربعون النووية</span></div>
+          <div class="quick-card" onclick="switchView('more'); openSubSection('qibla')"><span class="q-icon">🧭</span><span>اتجاه القبلة</span></div>
+          <div class="quick-card" onclick="switchView('more'); openSubSection('zakat')"><span class="q-icon">💰</span><span>حاسبة الزكاة</span></div>
+          <div class="quick-card" onclick="switchView('more'); openSubSection('khatma')"><span class="q-icon">📅</span><span>خطة الختمة</span></div>
+          <div class="quick-card" onclick="switchView('more'); openSubSection('ruqyah')"><span class="q-icon">🛡️</span><span>الرقية الشرعية</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. المصحف الشريف -->
+  <div id="view-quran" class="view">
+    <div class="card">
+      <div class="section-title">
+        <span>📖 المصحف الشريف والتلاوة</span>
+        <span class="badge" id="surah-meta">مكية • 7 آيات</span>
+      </div>
+      <div class="quran-controls">
+        <select id="surah-select" onchange="loadSurah(this.value)"></select>
+      </div>
+      <div class="audio-bar">
+        <button id="play-surah-btn" onclick="toggleSurahAudio()">▶ استماع للسورة</button>
+        <span style="font-size:0.88rem; flex:1;" id="reciter-status">الشيخ مشاري راشد العفاسي</span>
+      </div>
+      <audio id="quran-audio" preload="none"></audio>
+      <div class="mushaf-box" id="mushaf-content">
+        <div style="text-align:center; padding:30px; font-family:'Cairo'; font-size:1rem;">جاري تحميل السورة...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. الأذكار -->
+  <div id="view-azkar" class="view">
+    <div class="tabs-row" id="azkar-tabs">
+      <button class="tab-pill active" onclick="renderAzkar('sabah', this)">أذكار الصباح</button>
+      <button class="tab-pill" onclick="renderAzkar('masaa', this)">أذكار المساء</button>
+      <button class="tab-pill" onclick="renderAzkar('sleep', this)">أذكار النوم</button>
+      <button class="tab-pill" onclick="renderAzkar('prayer', this)">أذكار بعد الصلاة</button>
+      <button class="tab-pill" onclick="renderAzkar('ruqyah', this)">الرقية الشرعية</button>
+    </div>
+    <div id="azkar-list" class="azkar-grid"></div>
+  </div>
+
+  <!-- 4. المسبحة -->
+  <div id="view-tasbih" class="view">
+    <div class="card tasbih-wrapper">
+      <div class="section-title">
+        <span>📿 المسبحة الإلكترونية</span>
+        <span class="badge">المجموع الكلي: <strong id="total-tasbih">0</strong></span>
+      </div>
+      <select id="tasbih-phrase" onchange="resetCurrentTasbih()" style="margin-top:8px;">
+        <option value="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+        <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</option>
+        <option value="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
+        <option value="لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ</option>
+        <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
+      </select>
+
+      <div class="tasbih-btn" onclick="incrementTasbih()">
+        <strong id="current-tasbih">0</strong>
+        <span style="font-size:0.85rem; margin-top:4px;">اضغط للتسبيح</span>
+      </div>
+
+      <button class="btn-primary" style="background:var(--beige); color:var(--text-main); border:1px solid var(--border); width:auto; padding:9px 22px;" onclick="resetCurrentTasbih()">
+        🔄 تصفير العداد الحالي
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. المزيد -->
+  <div id="view-more" class="view">
+    <div class="tabs-row">
+      <button class="tab-pill active" id="tab-names" onclick="openSubSection('names')">أسماء الله الحسنى</button>
+      <button class="tab-pill" id="tab-nawawi" onclick="openSubSection('nawawi')">الأربعون النووية</button>
+      <button class="tab-pill" id="tab-qibla" onclick="openSubSection('qibla')">بوصلة القبلة</button>
+      <button class="tab-pill" id="tab-zakat" onclick="openSubSection('zakat')">حاسبة الزكاة</button>
+      <button class="tab-pill" id="tab-khatma" onclick="openSubSection('khatma')">خطة الختمة</button>
+    </div>
+
+    <div id="sub-names" class="sub-panel">
+      <div class="card">
+        <div class="section-title"><span>✨ أسماء الله الحسنى (99 اسماً)</span></div>
+        <div class="names-grid" id="names-grid"></div>
+      </div>
+    </div>
+
+    <div id="sub-nawawi" class="sub-panel" style="display:none;">
+      <div class="card">
+        <div class="section-title"><span>📜 مختارات من الأربعين النووية</span></div>
+        <div id="nawawi-list"></div>
+      </div>
+    </div>
+
+    <div id="sub-qibla" class="sub-panel" style="display:none;">
+      <div class="card" style="text-align:center; max-width:520px; margin:0 auto;">
+        <div class="section-title"><span>🧭 تحديد اتجاه القبلة</span></div>
+        <p style="font-size:0.9rem; color:var(--text-muted);">اضغط لتفعيل مستشعر البوصلة وتوجيه السهم نحو الكعبة المشرفة</p>
+        <div class="compass-circle">
+          <div class="compass-needle" id="compass-needle">
+            <span class="kaaba-marker">🕋</span>
+          </div>
+        </div>
+        <p id="qibla-status" style="font-weight:700; margin-bottom:14px;">زاوية القبلة من موقعك: 105° (جنوب شرق)</p>
+        <button class="btn-primary" onclick="startCompass()">تفعيل البوصلة الحية</button>
+      </div>
+    </div>
+
+    <div id="sub-zakat" class="sub-panel" style="display:none;">
+      <div class="card" style="max-width:520px; margin:0 auto;">
+        <div class="section-title"><span>💰 حاسبة زكاة المال (2.5%)</span></div>
+        <label style="font-size:0.9rem; font-weight:700; display:block; margin-bottom:8px;">إجمالي المدخرات النقدية وقيمة الذهب المدخر:</label>
+        <input type="number" id="zakat-amount" placeholder="أدخل المبلغ هنا..." oninput="calcZakat()" />
+        <div style="margin-top:16px; padding:16px; background:var(--gold-soft); border-radius:12px; text-align:center;">
+          <small style="display:block; font-weight:700;">مقدار الزكاة الواجب إخراجها:</small>
+          <strong id="zakat-result" style="font-size:1.7rem; color:var(--gold);">0.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-khatma" class="sub-panel" style="display:none;">
+      <div class="card" style="max-width:520px; margin:0 auto;">
+        <div class="section-title"><span>📅 مخطط ختم القرآن الكريم</span></div>
+        <label style="font-size:0.9rem; font-weight:700; display:block; margin-bottom:8px;">في كم يوماً تريد ختم المصحف (604 صفحات)؟</label>
+        <select id="khatma-days" onchange="calcKhatma()">
+          <option value="30">ختمة في 30 يوماً (جزء يومياً)</option>
+          <option value="15">ختمة في 15 يوماً (جزآن يومياً)</option>
+          <option value="10">ختمة في 10 أيام (3 أجزاء يومياً)</option>
+          <option value="60">ختمة في 60 يوماً (نصف جزء يومياً)</option>
+        </select>
+        <div id="khatma-plan" style="margin-top:16px; padding:16px; background:var(--beige); border-radius:12px; line-height:1.95; font-weight:700;"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- شريط التنقل السفلي للهواتف -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
+  <button class="nav-item" data-view="quran" onclick="switchView('quran')"><span class="nav-icon">📖</span><span>المصحف</span></button>
+  <button class="nav-item" data-view="azkar" onclick="switchView('azkar')"><span class="nav-icon">🤲</span><span>الأذكار</span></button>
+  <button class="nav-item" data-view="tasbih" onclick="switchView('tasbih')"><span class="nav-icon">📿</span><span>المسبحة</span></button>
+  <button class="nav-item" data-view="more" onclick="switchView('more')"><span class="nav-icon">✨</span><span>المزيد</span></button>
+</nav>
+
+<script src="app-modules.js"></script>
+</body>
+</html>
