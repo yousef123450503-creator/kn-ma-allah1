@@ -1,4 +1,4 @@
-// بيانات تطبيق كن مع الله - الإصدار الكامل المتجاوب
+// بيانات تطبيق كن مع الله - الإصدار الكامل المتجاوب (مُعدّل ومُؤمّن)
 const WORLD_CITIES = [
   // السعودية
   { name: "مكة المكرمة", country: "السعودية", lat: 21.4225, lng: 39.8262, method: 4 },
@@ -198,6 +198,7 @@ function toggleTheme() {
 // إدارة القوائم المخصصة الاحترافية
 function toggleProDropdown(id) {
   const el = document.getElementById(id);
+  if (!el) return;
   const wasOpen = el.classList.contains('open');
   document.querySelectorAll('.pro-dropdown').forEach(d => d.classList.remove('open'));
   if (!wasOpen) {
@@ -221,7 +222,7 @@ function renderCityOptions(filter = '') {
   const filtered = WORLD_CITIES.filter(c =>
     c.name.includes(q) || c.country.includes(q)
   );
-  list.innerHTML = filtered.map((c, idx) => `
+  list.innerHTML = filtered.map((c) => `
     <div class="pro-option" onclick="selectCity('${c.name}', '${c.country}', ${c.lat}, ${c.lng}, ${c.method})">
       <span>${c.name} <small style="opacity:0.65;">(${c.country})</small></span>
       <span style="color:var(--accent-gold); font-size:0.8rem;">اختيار</span>
@@ -234,8 +235,12 @@ function filterCityDropdown(val) {
 }
 
 async function selectCity(name, country, lat, lng, method) {
-  document.getElementById('selected-city-label').textContent = `${name} - ${country}`;
-  document.getElementById('city-dropdown').classList.remove('open');
+  const cityLabel = document.getElementById('selected-city-label');
+  if (cityLabel) cityLabel.textContent = `${name} - ${country}`;
+
+  const cityDropdown = document.getElementById('city-dropdown');
+  if (cityDropdown) cityDropdown.classList.remove('open');
+
   localStorage.setItem('kun_city', JSON.stringify({ name, country, lat, lng, method }));
   await fetchPrayerTimes(lat, lng, method);
 }
@@ -246,13 +251,13 @@ async function detectUserGPS() {
     alert('متصفحك لا يدعم تحديد الموقع التلقائي.');
     return;
   }
-  label.textContent = 'جاري تحديد موقعك...';
+  if (label) label.textContent = 'جاري تحديد موقعك...';
   navigator.geolocation.getCurrentPosition(async (pos) => {
     const { latitude, longitude } = pos.coords;
-    label.textContent = 'موقعي الحالي (GPS)';
+    if (label) label.textContent = 'موقعي الحالي (GPS)';
     await fetchPrayerTimes(latitude, longitude, 4);
   }, () => {
-    label.textContent = 'جدة - السعودية';
+    if (label) label.textContent = 'جدة - السعودية';
     alert('تعذر الوصول للموقع الجغرافي، تم عرض مواقيت جدة.');
   });
 }
@@ -355,7 +360,7 @@ function updateCountdown() {
   if (timerEl) timerEl.textContent = `${hh}:${mm}:${ss}`;
 }
 
-// المصحف الشريف
+// المصحف الشريف (تم إصلاح الخطأ وتأمين جميع العناصر)
 function renderSurahOptions(filter = '') {
   const list = document.getElementById('surah-options-list');
   if (!list) return;
@@ -376,8 +381,17 @@ function filterSurahDropdown(val) {
 async function loadSurah(num) {
   currentSurah = num;
   const surahInfo = SURAHS_DATA.find(s => s.n === num) || SURAHS_DATA[0];
-  document.getElementById('selected-surah-label').textContent = `${surahInfo.n}. سورة ${surahInfo.name}`;
-  document.getElementById('surah-dropdown').classList.remove('open');
+
+  const surahLabel = document.getElementById('selected-surah-label');
+  if (surahLabel) {
+    surahLabel.textContent = `${surahInfo.n}. سورة ${surahInfo.name}`;
+  }
+
+  const surahDropdown = document.getElementById('surah-dropdown');
+  if (surahDropdown) {
+    surahDropdown.classList.remove('open');
+  }
+
   renderSurahOptions();
 
   const audio = document.getElementById('quran-audio');
@@ -481,9 +495,14 @@ function renderTasbihOptions() {
 
 function selectTasbihPhrase(phrase) {
   currentTasbihText = phrase;
-  document.getElementById('selected-tasbih-label').textContent = phrase;
-  document.getElementById('tasbih-phrase-display').textContent = phrase;
-  document.getElementById('tasbih-dropdown').classList.remove('open');
+  const labelEl = document.getElementById('selected-tasbih-label');
+  const displayEl = document.getElementById('tasbih-phrase-display');
+  const dropdownEl = document.getElementById('tasbih-dropdown');
+
+  if (labelEl) labelEl.textContent = phrase;
+  if (displayEl) displayEl.textContent = phrase;
+  if (dropdownEl) dropdownEl.classList.remove('open');
+
   renderTasbihOptions();
 }
 
@@ -522,8 +541,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (countEl) countEl.textContent = tasbihTotal;
 
   const savedCity = JSON.parse(localStorage.getItem('kun_city') || 'null');
+  const cityLabel = document.getElementById('selected-city-label');
   if (savedCity) {
-    document.getElementById('selected-city-label').textContent = `${savedCity.name} - ${savedCity.country}`;
+    if (cityLabel) cityLabel.textContent = `${savedCity.name} - ${savedCity.country}`;
     fetchPrayerTimes(savedCity.lat, savedCity.lng, savedCity.method);
   } else {
     fetchPrayerTimes(21.5433, 39.1728, 4);
